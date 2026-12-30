@@ -9,7 +9,7 @@ export interface NavItem {
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", href: "/", enabled: true },
   { id: "workspaces", label: "Workspaces", href: "/workspaces", enabled: true },
-  { id: "documents", label: "Documents", phase: "Phase 2", enabled: false },
+  { id: "documents", label: "Documents", href: "/documents", enabled: true },
   { id: "knowledge", label: "Knowledge Map", phase: "Phase 3", enabled: false },
   { id: "tutor", label: "AI Tutor", phase: "Phase 4", enabled: false },
   { id: "materials", label: "Learning Materials", phase: "Phase 4", enabled: false },

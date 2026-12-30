@@ -97,15 +97,24 @@ async function executeFetch(
         ? null
         : useAuthStore.getState().accessToken;
 
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
+
   return fetch(buildUrl(path), {
     ...rest,
     headers: {
       Accept: "application/json",
-      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(body !== undefined && !isFormData
+        ? { "Content-Type": "application/json" }
+        : {}),
       ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       ...headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body:
+      body === undefined
+        ? undefined
+        : isFormData
+          ? body
+          : JSON.stringify(body),
   });
 }
 

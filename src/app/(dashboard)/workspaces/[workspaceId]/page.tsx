@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
   ArrowLeft,
+  FileText,
   Trash2,
   UserPlus,
   Users,
@@ -241,25 +242,33 @@ export default function WorkspaceDetailPage() {
           </p>
         </div>
 
-        {isOwner && (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={deleteMutation.isPending}
-            onClick={() => {
-              if (
-                window.confirm(
-                  `Delete workspace "${workspace.name}"? Members will lose access.`,
-                )
-              ) {
-                deleteMutation.mutate();
-              }
-            }}
-          >
-            <Trash2 className="h-4 w-4 text-red-600" />
-            Delete Workspace
-          </Button>
-        )}
+        <div className="flex items-center gap-2">
+          <Link href={`/workspaces/${workspace.id}/documents`}>
+            <Button type="button">
+              <FileText className="h-4 w-4" />
+              Documents
+            </Button>
+          </Link>
+          {isOwner && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={deleteMutation.isPending}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    `Delete workspace "${workspace.name}"? Members will lose access.`,
+                  )
+                ) {
+                  deleteMutation.mutate();
+                }
+              }}
+            >
+              <Trash2 className="h-4 w-4 text-red-600" />
+              Delete Workspace
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">

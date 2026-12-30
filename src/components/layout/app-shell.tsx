@@ -7,15 +7,19 @@ import {
   CalendarDays,
   ClipboardCheck,
   FileText,
+  FlaskConical,
   FolderKanban,
+  GraduationCap,
   Layers,
   LayoutDashboard,
   LogOut,
   MessageSquareText,
   Network,
+  NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
@@ -51,12 +55,20 @@ function navIcon(id: string) {
       return <Layers className="h-4 w-4 shrink-0" />;
     case "quizzes":
       return <ClipboardCheck className="h-4 w-4 shrink-0" />;
+    case "exams":
+      return <GraduationCap className="h-4 w-4 shrink-0" />;
     case "adaptive":
       return <TrendingUp className="h-4 w-4 shrink-0" />;
     case "planner":
       return <CalendarDays className="h-4 w-4 shrink-0" />;
+    case "notes":
+      return <NotebookPen className="h-4 w-4 shrink-0" />;
+    case "studio":
+      return <FlaskConical className="h-4 w-4 shrink-0" />;
     case "analytics":
       return <BarChart3 className="h-4 w-4 shrink-0" />;
+    case "admin":
+      return <ShieldCheck className="h-4 w-4 shrink-0" />;
     case "settings":
       return <Settings className="h-4 w-4 shrink-0" />;
     default:
@@ -241,7 +253,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="success">Core Complete</Badge>
+            <Badge variant="success">Phase 0–8 Complete</Badge>
             {user ? (
               <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
                 <LogOut className="h-3.5 w-3.5" />

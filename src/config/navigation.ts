@@ -15,8 +15,8 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: "materials", label: "Learning Materials", href: "/materials", enabled: true },
   { id: "flashcards", label: "Flashcards", href: "/flashcards", enabled: true },
   { id: "quizzes", label: "Quizzes", href: "/quizzes", enabled: true },
-  { id: "adaptive", label: "Mastery & Gaps", phase: "Phase 6", enabled: false },
-  { id: "planner", label: "Study Planner", phase: "Phase 7", enabled: false },
-  { id: "analytics", label: "Analytics", phase: "Phase 7", enabled: false },
+  { id: "adaptive", label: "Mastery & Gaps", href: "/adaptive", enabled: true },
+  { id: "planner", label: "Study Planner", href: "/planner", enabled: true },
+  { id: "analytics", label: "Analytics", href: "/analytics", enabled: true },
   { id: "settings", label: "Settings", href: "/settings", enabled: true },
 ];

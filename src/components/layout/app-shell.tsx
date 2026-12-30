@@ -3,8 +3,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpenCheck,
+  ClipboardCheck,
   FileText,
   FolderKanban,
+  Layers,
   LayoutDashboard,
   LogOut,
   MessageSquareText,
@@ -42,6 +44,10 @@ function navIcon(id: string) {
       return <MessageSquareText className="h-4 w-4 shrink-0" />;
     case "materials":
       return <Sparkles className="h-4 w-4 shrink-0" />;
+    case "flashcards":
+      return <Layers className="h-4 w-4 shrink-0" />;
+    case "quizzes":
+      return <ClipboardCheck className="h-4 w-4 shrink-0" />;
     case "settings":
       return <Settings className="h-4 w-4 shrink-0" />;
     default:
@@ -226,7 +232,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="info">Phase 4</Badge>
+            <Badge variant="info">Phase 5</Badge>
             {user ? (
               <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
                 <LogOut className="h-3.5 w-3.5" />

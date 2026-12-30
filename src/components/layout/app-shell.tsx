@@ -7,6 +7,7 @@ import {
   FolderKanban,
   LayoutDashboard,
   LogOut,
+  Network,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -33,6 +34,8 @@ function navIcon(id: string) {
       return <FolderKanban className="h-4 w-4 shrink-0" />;
     case "documents":
       return <FileText className="h-4 w-4 shrink-0" />;
+    case "knowledge":
+      return <Network className="h-4 w-4 shrink-0" />;
     case "settings":
       return <Settings className="h-4 w-4 shrink-0" />;
     default:
@@ -217,7 +220,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="info">Phase 2</Badge>
+            <Badge variant="info">Phase 3</Badge>
             {user ? (
               <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
                 <LogOut className="h-3.5 w-3.5" />

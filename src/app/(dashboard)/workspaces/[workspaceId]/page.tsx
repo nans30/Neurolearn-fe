@@ -6,6 +6,7 @@ import {
   Activity,
   ArrowLeft,
   FileText,
+  Network,
   Trash2,
   UserPlus,
   Users,
@@ -247,6 +248,12 @@ export default function WorkspaceDetailPage() {
             <Button type="button">
               <FileText className="h-4 w-4" />
               Documents
+            </Button>
+          </Link>
+          <Link href={`/workspaces/${workspace.id}/knowledge`}>
+            <Button type="button" variant="outline">
+              <Network className="h-4 w-4" />
+              Knowledge Map
             </Button>
           </Link>
           {isOwner && (

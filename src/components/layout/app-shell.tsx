@@ -7,10 +7,12 @@ import {
   FolderKanban,
   LayoutDashboard,
   LogOut,
+  MessageSquareText,
   Network,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -36,6 +38,10 @@ function navIcon(id: string) {
       return <FileText className="h-4 w-4 shrink-0" />;
     case "knowledge":
       return <Network className="h-4 w-4 shrink-0" />;
+    case "tutor":
+      return <MessageSquareText className="h-4 w-4 shrink-0" />;
+    case "materials":
+      return <Sparkles className="h-4 w-4 shrink-0" />;
     case "settings":
       return <Settings className="h-4 w-4 shrink-0" />;
     default:
@@ -220,7 +226,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="info">Phase 3</Badge>
+            <Badge variant="info">Phase 4</Badge>
             {user ? (
               <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
                 <LogOut className="h-3.5 w-3.5" />
